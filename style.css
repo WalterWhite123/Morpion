@@ -1,0 +1,29 @@
+.game-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: 100vh;
+    align-items: center;
+    align-content: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.row{
+    display: flex;
+}
+
+.case{
+    width:300px;
+    height:300px;
+    border:2px solid black;
+    cursor: pointer;
+
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+}
+.case:hover{
+    background-color: red;
+}
