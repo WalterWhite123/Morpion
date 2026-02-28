@@ -1,7 +1,6 @@
 // let game = document.querySelectorAll(".cellule");
 let game = document.querySelector(".game-container");
 
-
 let joueur = {
     symbole:"X",
     tour:true,
@@ -14,15 +13,16 @@ let robot = {
     win:false,
 }
 
-// faire un tableau à deux dimensions, qui contient des objets case qui disent si c'est vide ou pas et si y'a un symbole ou pas 
-// dessiner ce tableau 
-
-function Case(empty,x,o){
+//classe de type de case 
+function Case(empty,x,o,coord){
     this.empty = empty;
     this.x = x;
     this.o = o;
+    this.coordX = 0;
+    this.coordY = 0;
 }
 
+//créer un tableau de deux dimensions avec des element de type case 
 function board(){
     let array = [];
     let row = -1;
@@ -41,18 +41,21 @@ function board(){
     return array;
 }
 
+//affiche le board dans l'html
 function displayBoard(board,gameContainer){
     let rowDOM;
     let caseDOM;
+    let c = 0; //coordonneés
     for (let row = 0; row < board[0].length; row++){
         rowDOM = document.createElement("div");
         rowDOM.setAttribute("class","row");
         for (let column = 0;column < board[0].length;column++){
             caseDOM = document.createElement("div");
-            caseDOM.setAttribute("class","case");
+            caseDOM.setAttribute("class",`case ${row}${column}`);
             //dessiner le symbole
             caseDOM.textContent = displaySymbole(board[row][column]);
             rowDOM.appendChild(caseDOM);
+            c++;
         }
         gameContainer.appendChild(rowDOM);
     }
@@ -66,9 +69,32 @@ function displaySymbole(cell){
 }
 
 
-let tableau = board();
 
-displayBoard(tableau,game);
+let tableau = board();
+ displayBoard(tableau,game);
+
+game.addEventListener("click",(e)=>{
+  
+   
+});
+
+
+
+function getCoord(target){
+    let rowCoord = parseInt(e.target.getAttribute("class").slice(5,6));
+    let columnCoord = parseInt(e.target.getAttribute("class").slice(6,7))
+    return [rowCoord,columnCoord];
+}
+
 // Permettre au joueur de cliquer 
-// Dessiner un symbole sur la case
-// Vérifier si 3 symboles identiques sont alignés
+    //update(tableau)
+        //savoir ou le joueur a cliquer
+    //checkWin();
+    //display(tableau)
+
+
+    //mettre un event listener sur le gameContainer 
+    //créer une fonction pour savoir quelle case a été touchée -> renvoir row et column
+
+
+    //quand l'user clique sur une case, je sais pas quelle case mettre à jour dans mon tableau
