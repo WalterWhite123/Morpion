@@ -1,6 +1,8 @@
 // let game = document.querySelectorAll(".cellule");
 let game = document.querySelector(".game-container");
 
+
+
 let joueur = {
     symbole:"X",
     tour:true,
@@ -14,12 +16,9 @@ let robot = {
 }
 
 //classe de type de case 
-function Case(empty,x,o,coord){
-    this.empty = empty;
-    this.x = x;
-    this.o = o;
-    this.coordX = 0;
-    this.coordY = 0;
+function Case(value){
+    this.value = "";
+   
 }
 
 //créer un tableau de deux dimensions avec des element de type case 
@@ -42,7 +41,8 @@ function board(){
 }
 
 //affiche le board dans l'html
-function displayBoard(board,gameContainer){
+function updateDisplay(board,gameContainer){
+    resetBoard(gameContainer)
     let rowDOM;
     let caseDOM;
     let c = 0; //coordonneés
@@ -53,7 +53,7 @@ function displayBoard(board,gameContainer){
             caseDOM = document.createElement("div");
             caseDOM.setAttribute("class",`case ${row}${column}`);
             //dessiner le symbole
-            caseDOM.textContent = displaySymbole(board[row][column]);
+            caseDOM.textContent = board[row][column].value;
             rowDOM.appendChild(caseDOM);
             c++;
         }
@@ -61,34 +61,77 @@ function displayBoard(board,gameContainer){
     }
 }
 
-// recoit une case et retourne la valeur a dessiner en fonction de sa valeur 
-function displaySymbole(cell){
-    if (cell.x){return "x"}
-    else if (cell.o){return "o"}
-    else{return ""};
+function resetBoard(gameContainer){
+    if (gameContainer.children.length != 0){
+    for (let i = gameContainer.children.length - 1; i >= 0; i--){
+        gameContainer.removeChild(gameContainer.children[i]);
+    }
 }
+}
+
+// recoit une case et retourne la valeur a dessiner en fonction de sa valeur 
+// function displaySymbole(cell){
+//     if (cell.coordX){return "X"}
+//     else if (cell.coordY){return "O"}
+//     else{return ""};
+// }
 
 
 
 let tableau = board();
- displayBoard(tableau,game);
+ updateDisplay(tableau,game);
+
 
 game.addEventListener("click",(e)=>{
-  
+  //le joueur clique
+  //je modifie la case dans ma base avec le symbole du joueur
+  if (tableau[getCoord(e)[0]][getCoord(e)[1]].value == ""){
+       changeTurn(joueur,robot);
+
+   }
+   if (joueur.tour){ 
+    updateBoard(tableau, getCoord(e),joueur);
+    }
+   else{
+    updateBoard(tableau, getCoord(e),robot);
+   }
    
+   console.log(tableau);
+   updateDisplay(tableau,game);
 });
 
 
 
-function getCoord(target){
+//recoit la grille de jeu, les coordonées ou le joueur à jouer, et le joueur cad la personne ou le robot qui a jouer 
+function updateBoard(board,coordCase,joueur){
+    let row = coordCase[0];
+    let column = coordCase[1];
+    if (board[row][column].value == "")
+        board[row][column].value = joueur.symbole;
+}
+//recoit le paramètre d'event et renvoie les coordonées dans un array
+function getCoord(e){
     let rowCoord = parseInt(e.target.getAttribute("class").slice(5,6));
-    let columnCoord = parseInt(e.target.getAttribute("class").slice(6,7))
+    let columnCoord = parseInt(e.target.getAttribute("class").slice(6,7));
     return [rowCoord,columnCoord];
 }
+//change le tour d'un joueur
+function changeTurn(joueur,robot){
+    if (joueur.tour){ joueur.tour = false}else{joueur.tour = true} ;
+    if (robot.tour){robot.tour = false}else{robot.tour = true};
+}
+//game(){ updateTab(), checkWin(), displayTab()};
+
+
+
+
+
+
+
+
 
 // Permettre au joueur de cliquer 
     //update(tableau)
-        //savoir ou le joueur a cliquer
     //checkWin();
     //display(tableau)
 
