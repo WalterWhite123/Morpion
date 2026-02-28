@@ -1,8 +1,6 @@
 // let game = document.querySelectorAll(".cellule");
 let game = document.querySelector(".game-container");
 
-
-
 let joueur = {
     symbole:"X",
     tour:true,
@@ -18,8 +16,27 @@ let robot = {
 //classe de type de case 
 function Case(value){
     this.value = "";
-   
 }
+
+let tableau = board();
+ updateDisplay(tableau,game);
+
+game.addEventListener("click",(e)=>{
+  //le joueur clique
+  //je modifie la case dans ma base avec le symbole du joueur
+  if (tableau[getCoord(e)[0]][getCoord(e)[1]].value == ""){
+       changeTurn(joueur,robot);
+   }
+   if (joueur.tour){ 
+    updateBoard(tableau, getCoord(e),joueur);
+    }
+   else{
+    updateBoard(tableau, getCoord(e),robot);
+   }
+   console.log(checkWinLigne(tableau,joueur,robot));
+   console.log(checkWinColumn(tableau,joueur,robot));
+   updateDisplay(tableau,game);
+});
 
 //créer un tableau de deux dimensions avec des element de type case 
 function board(){
@@ -39,7 +56,6 @@ function board(){
     }
     return array;
 }
-
 //affiche le board dans l'html
 function updateDisplay(board,gameContainer){
     resetBoard(gameContainer)
@@ -69,39 +85,6 @@ function resetBoard(gameContainer){
 }
 }
 
-// recoit une case et retourne la valeur a dessiner en fonction de sa valeur 
-// function displaySymbole(cell){
-//     if (cell.coordX){return "X"}
-//     else if (cell.coordY){return "O"}
-//     else{return ""};
-// }
-
-
-
-let tableau = board();
- updateDisplay(tableau,game);
-
-
-game.addEventListener("click",(e)=>{
-  //le joueur clique
-  //je modifie la case dans ma base avec le symbole du joueur
-  if (tableau[getCoord(e)[0]][getCoord(e)[1]].value == ""){
-       changeTurn(joueur,robot);
-
-   }
-   if (joueur.tour){ 
-    updateBoard(tableau, getCoord(e),joueur);
-    }
-   else{
-    updateBoard(tableau, getCoord(e),robot);
-   }
-   
-   console.log(tableau);
-   updateDisplay(tableau,game);
-});
-
-
-
 //recoit la grille de jeu, les coordonées ou le joueur à jouer, et le joueur cad la personne ou le robot qui a jouer 
 function updateBoard(board,coordCase,joueur){
     let row = coordCase[0];
@@ -123,21 +106,56 @@ function changeTurn(joueur,robot){
 //game(){ updateTab(), checkWin(), displayTab()};
 
 
+//retourne un array [vrai/faux, qui a gagné]
+function checkWin(tableau){
+    if (checkWinLigne(tableau)[0]){
+        return checkWinLigne(tableau);
+    }
+    else if (checkWinColumn(tableau)[0]){
+        return checkWinColumn(tableau);
+    }
+    else if(checkWinDiagonal(tableau)[0]){
+        return checkWinDiagonal(tableau);
+    }
+}
 
 
+// 
 
 
+function checkWinLigne(tableau,joueur,robot){
 
+    if (tableau[0][0].value === tableau[0][1].value && tableau[0][0].value === tableau[0][2].value && tableau[0][0].value != ""){
+        return {win:true,symbole:tableau[0][0].value};
+    }
+    else if (tableau[1][0].value === tableau[1][1].value && tableau[1][0].value === tableau[1][2].value && tableau[1][0].value != "" ){
+        return {win:true,symbole:tableau[0][0].value};
+    }
+    else if (tableau[2][0].value === tableau[2][1].value && tableau[2][0].value === tableau[2][2].value && tableau[2][0].value != "" ){
+        return {win:true,symbole:tableau[0][0].value};
+    }
+    
+    else{
+        return {win:false,symbole:""};
+    }
+}
 
+function checkWinColumn(tableau,joueur,robot){
+    if (tableau[0][0].value === tableau[1][0].value && tableau[0][0].value === tableau[2][0].value && tableau[0][0].value != ""){
+        return {win:true,symbole:tableau[0][0].value};
+    }
+    else if (tableau[0][1].value === tableau[1][1].value && tableau[0][1].value === tableau[2][1].value && tableau[0][1].value != "" ){
+        return {win:true,symbole:tableau[0][0].value};
+    }
+    else if (tableau[0][2].value === tableau[1][2].value && tableau[0][2].value === tableau[2][2].value && tableau[0][2].value != "" ){
+        return {win:true,symbole:tableau[0][0].value};
+    }
+    
+    else{
+        return {win:false,symbole:""};
+    }
+}
 
-// Permettre au joueur de cliquer 
-    //update(tableau)
-    //checkWin();
-    //display(tableau)
-
-
-    //mettre un event listener sur le gameContainer 
-    //créer une fonction pour savoir quelle case a été touchée -> renvoir row et column
-
-
-    //quand l'user clique sur une case, je sais pas quelle case mettre à jour dans mon tableau
+function checkWinDiagonal(tableau,joueur,robot){
+    
+}
