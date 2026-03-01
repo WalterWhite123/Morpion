@@ -24,18 +24,31 @@ let tableau = board();
 game.addEventListener("click",(e)=>{
   //le joueur clique
   //je modifie la case dans ma base avec le symbole du joueur
-  if (tableau[getCoord(e)[0]][getCoord(e)[1]].value == ""){
+  let on = true;
+    if (on){
+        if (tableau[getCoord(e)[0]][getCoord(e)[1]].value == ""){
        changeTurn(joueur,robot);
-   }
-   if (joueur.tour){ 
-    updateBoard(tableau, getCoord(e),joueur);
+        }
+        if (joueur.tour){ 
+            updateBoard(tableau, getCoord(e),joueur);
+            }
+        else{
+            updateBoard(tableau, getCoord(e),robot);
+        }
+        if (checkWin(tableau).win){
+            on = false;
+            console.log("The winner is " + checkWin(tableau).symbole);
+        }
+        updateDisplay(tableau,game);
     }
-   else{
-    updateBoard(tableau, getCoord(e),robot);
-   }
-   console.log(checkWinLigne(tableau,joueur,robot));
-   console.log(checkWinColumn(tableau,joueur,robot));
-   updateDisplay(tableau,game);
+
+    
+    
+  
+//    console.log(checkWinLigne(tableau,joueur,robot));
+//    console.log(checkWinColumn(tableau));
+//    console.log(checkWinDiagonal(tableau));
+
 });
 
 //créer un tableau de deux dimensions avec des element de type case 
@@ -108,14 +121,17 @@ function changeTurn(joueur,robot){
 
 //retourne un array [vrai/faux, qui a gagné]
 function checkWin(tableau){
-    if (checkWinLigne(tableau)[0]){
+    if (checkWinLigne(tableau).win){
         return checkWinLigne(tableau);
     }
-    else if (checkWinColumn(tableau)[0]){
+    else if (checkWinColumn(tableau).win){
         return checkWinColumn(tableau);
     }
-    else if(checkWinDiagonal(tableau)[0]){
+    else if(checkWinDiagonal(tableau).win){
         return checkWinDiagonal(tableau);
+    }
+    else{
+        return {win:false,symbole:""};
     }
 }
 
@@ -123,7 +139,7 @@ function checkWin(tableau){
 // 
 
 
-function checkWinLigne(tableau,joueur,robot){
+function checkWinLigne(tableau){
 
     if (tableau[0][0].value === tableau[0][1].value && tableau[0][0].value === tableau[0][2].value && tableau[0][0].value != ""){
         return {win:true,symbole:tableau[0][0].value};
@@ -140,7 +156,7 @@ function checkWinLigne(tableau,joueur,robot){
     }
 }
 
-function checkWinColumn(tableau,joueur,robot){
+function checkWinColumn(tableau){
     if (tableau[0][0].value === tableau[1][0].value && tableau[0][0].value === tableau[2][0].value && tableau[0][0].value != ""){
         return {win:true,symbole:tableau[0][0].value};
     }
@@ -156,6 +172,14 @@ function checkWinColumn(tableau,joueur,robot){
     }
 }
 
-function checkWinDiagonal(tableau,joueur,robot){
-    
+function checkWinDiagonal(tableau){
+    if (tableau[0][0].value == tableau[1][1].value && tableau[0][0].value == tableau[2][2].value && tableau[0][0].value != ""){
+        return {win:true,symbole:tableau[0][0].value};
+    }
+    else if (tableau[2][0].value == tableau[1][1].value && tableau[2][0].value == tableau[0][2].value && tableau[2][0].value != "" ){
+        return {win:true,symbole:tableau[2][0].value};
+    }
+    else{
+        return {win:false,symbole:""};
+    }
 }
