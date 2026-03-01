@@ -1,5 +1,7 @@
 // let game = document.querySelectorAll(".cellule");
 let game = document.querySelector(".game-container");
+let restart = document.querySelector(".restart");
+
 
 let joueur = {
     symbole:"X",
@@ -18,13 +20,13 @@ function Case(value){
     this.value = "";
 }
 
+let on = true;
 let tableau = board();
  updateDisplay(tableau,game);
 
 game.addEventListener("click",(e)=>{
   //le joueur clique
   //je modifie la case dans ma base avec le symbole du joueur
-  let on = true;
     if (on){
         if (tableau[getCoord(e)[0]][getCoord(e)[1]].value == ""){
        changeTurn(joueur,robot);
@@ -35,22 +37,31 @@ game.addEventListener("click",(e)=>{
         else{
             updateBoard(tableau, getCoord(e),robot);
         }
+         updateDisplay(tableau,game,joueur);
+         
         if (checkWin(tableau).win){
             on = false;
+            
             console.log("The winner is " + checkWin(tableau).symbole);
         }
-        updateDisplay(tableau,game);
+       
+    }
+});
+
+
+
+restart.addEventListener("click",reset);
+
+    function reset(){
+        tableau = board();
+        joueur.tour = true;
+        robot.tour = false;
+        updateDisplay(tableau,game,joueur);
+        on = true;
+
     }
 
     
-    
-  
-//    console.log(checkWinLigne(tableau,joueur,robot));
-//    console.log(checkWinColumn(tableau));
-//    console.log(checkWinDiagonal(tableau));
-
-});
-
 //créer un tableau de deux dimensions avec des element de type case 
 function board(){
     let array = [];
@@ -70,7 +81,7 @@ function board(){
     return array;
 }
 //affiche le board dans l'html
-function updateDisplay(board,gameContainer){
+function updateDisplay(board,gameContainer,player){
     resetBoard(gameContainer)
     let rowDOM;
     let caseDOM;
@@ -88,6 +99,11 @@ function updateDisplay(board,gameContainer){
         }
         gameContainer.appendChild(rowDOM);
     }
+    let turn = document.createElement("div");
+    turn.setAttribute("class","turn");
+    gameContainer.appendChild(turn);
+    turn.textContent = `C'est le tour de ${joueur.tour == false? joueur.symbole : robot.symbole}`
+
 }
 
 function resetBoard(gameContainer){
